@@ -36,4 +36,8 @@ Then open http://localhost:8765.
   - `extras.js`: finder, sound, sharing and the profile menu
   - `boot.js`: the sample collection and start-up
 - `artifact/data/`: bundled catalogues and world data (countries, regions, 34,000 towns)
-- `artifact/img/`: sprite sheets and room textures
+- `artifact/img/`: sprite sheets and room textures, **not in this repository** (see below)
+
+## Images
+
+The sprite sheets and room textures in `artifact/img/` are kept out of this repository because they include product photos, album covers, book covers and kits that are not ours to publish. The folder is ignored by git. The published artifact holds the full set: copy it into `artifact/img/` to run the app with its pictures.
