@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collectionism</title>
+<meta name="claude:search" content="A dark academia living room that holds personal collections: a whisky cabinet of real bottle photos, record crates you flip through with a listening log, a library of book spines with a live ISBN barcode scanner, a scratch-off world map and travel journal, and a wardrobe of football shirts. Ledgers of statistics, milestones, a year in review and a room that follows the time of day. Like a cabinet of curiosities or a collector's study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b110d">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mono" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width=".8"/><path d="M31.7 52Q26.3 52 22.88 50.18Q19.47 48.36 17.75 45.38Q16.03 42.4 15.64 38.86Q15.25 35.32 15.87 31.83Q16.71 27.18 18.95 23.51Q21.18 19.84 24.37 17.27Q27.57 14.7 31.3 13.35Q35.04 12 38.88 12Q41.41 12 43.99 12.54Q46.57 13.08 47.99 13.93Q48.42 14.19 48.48 14.44Q48.54 14.68 48.48 15.36L47.63 23.14Q47.61 23.34 47.3 23.34Q47 23.34 46.95 23.14Q46.11 18.45 43.33 16.01Q40.55 13.56 36.42 13.56Q32.73 13.56 29.71 15.54Q26.69 17.52 24.69 21.16Q22.68 24.81 21.91 29.89Q21.24 34.16 21.66 37.96Q22.07 41.75 23.4 44.66Q24.74 47.57 26.94 49.24Q29.15 50.9 32.07 50.9Q35.3 50.9 38.55 48.62Q41.81 46.34 45.09 41.56Q45.26 41.33 45.54 41.47Q45.83 41.62 45.75 41.76L44.03 48.7Q43.83 49.46 43.65 49.73Q43.48 50 42.92 50.14Q39.89 51.15 36.99 51.58Q34.09 52 31.7 52Z" fill="currentColor"/></symbol></svg>
+<div class="app">
+  <aside class="side" id="side" aria-label="Rooms">
+    <a class="brand" href="#home" data-go="home" aria-label="Collectionism, the living room"><svg class="mono" viewBox="0 0 64 64" aria-hidden="true"><use href="#mono"/></svg><span class="word">Collectionism</span></a>
+    <nav class="nav">
+      <a href="#home" data-go="home" class="home"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></i>Home</a>
+      <a href="#whiskey" data-go="whiskey"><i>I</i>Whisky cabinet<b data-count="whiskey"></b></a>
+      <a href="#vinyl" data-go="vinyl"><i>II</i>Record rack<b data-count="vinyl"></b></a>
+      <a href="#books" data-go="books"><i>III</i>Library<b data-count="books"></b></a>
+      <a href="#atlas" data-go="atlas"><i>IV</i>Atlas<b data-count="atlas"></b></a>
+      <a href="#wardrobe" data-go="wardrobe"><i>V</i>Wardrobe<b data-count="wardrobe"></b></a>
+    </nav>
+    <div class="sample" id="samplebar" hidden>
+      <p>You are looking at a sample collection. Nothing is saved yet.</p>
+      <button class="link" id="begin">Start my own collection</button>
+    </div>
+    <div class="profile" id="profile">
+      <div class="pmenu" id="pmenu" hidden>
+        <p class="pnext" id="pnext"></p>
+        <nav class="pnav" aria-label="Your profile">
+          <a href="#milestones" data-go="milestones"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Milestones</a>
+          <a href="#ledgers" data-go="ledgers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8.5 16v-3M12 16v-6M15.5 16v-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Ledgers</a>
+        </nav>
+        <p class="savenote" id="savenote"></p>
+      </div>
+      <button class="pbtn" id="pbtn" aria-expanded="false" aria-controls="pmenu" aria-label="Your profile: milestones, ledgers and settings"><span class="pseal" id="pseal" aria-hidden="true"></span><span class="level" id="level"></span><span class="chev" aria-hidden="true"></span></button>
+    </div>
+  </aside>
+  <button class="menu" id="menu" aria-label="Open rooms" aria-expanded="false"><span></span><span></span><span></span></button>
+  <main id="main">
+
+    <section class="view" id="v-home" aria-label="Living room">
+      <div class="scene" id="scene"></div>
+      <div class="roomcap" id="roomcap" aria-live="polite"></div>
+      <ul class="pieces" id="pieces"></ul>
+    </section>
+
+    <section class="view" id="v-whiskey" aria-labelledby="wh-t" hidden>
+      <header class="vhead">
+        <div class="runhead"><span class="num">I</span><i></i><p class="sub" id="wh-sub"></p></div>
+        <h1 id="wh-t">Whisky <em>cabinet</em></h1>
+        <div class="tools">
+          <div class="chips" id="wh-brand" role="group" aria-label="Brand"></div>
+          <button class="btn ghost" id="wh-inv">Inventory</button>
+          <button class="btn ghost" id="wh-shelf">New shelf</button>
+          <button class="btn" id="wh-add">Add bottle</button>
+        </div>
+      </header>
+      <div class="cabinet" id="cabinet"></div>
+      <p class="hint">Drag bottles between shelves to reorder them, or a shelf by its nameplate to move it. Click an empty space to fill it from your inventory.</p>
+    </section>
+
+    <section class="view" id="v-vinyl" aria-labelledby="vi-t" hidden>
+      <header class="vhead">
+        <div class="runhead"><span class="num">II</span><i></i><p class="sub" id="vi-sub"></p></div>
+        <h1 id="vi-t">Record <em>rack</em></h1>
+        <div class="tools">
+          <input class="search" id="vi-q" type="search" placeholder="Search records" aria-label="Search records">
+          <label class="sel"><span>Sort by</span><select id="vi-sort">
+            <option value="artist">Artist A–Z</option><option value="title">Title A–Z</option>
+            <option value="old">Year, oldest first</option><option value="new">Year, newest first</option>
+            <option value="added">Recently added</option><option value="genre">Genre</option><option value="played">Most played</option>
+          </select></label>
+          <button class="btn ghost" id="vi-pick" aria-pressed="false">Select</button>
+          <button class="btn" id="vi-add">Add record</button>
+        </div>
+      </header>
+      <div class="rack" id="rack"></div>
+      <p class="hint">Flip through a crate with the arrows, a scroll wheel, or by clicking a record behind the front one. Click the front record to open it.</p>
+    </section>
+
+    <section class="view" id="v-books" aria-labelledby="bk-t" hidden>
+      <header class="vhead">
+        <div class="runhead"><span class="num">III</span><i></i><p class="sub" id="bk-sub"></p></div>
+        <h1 id="bk-t">The <em>library</em></h1>
+        <div class="tools">
+          <input class="search" id="bk-q" type="search" placeholder="Search books" aria-label="Search books">
+          <label class="sel"><span>Sort by</span><select id="bk-sort">
+            <option value="author">Author A–Z</option><option value="title">Title A–Z</option>
+            <option value="old">Oldest first</option><option value="new">Newest first</option>
+            <option value="added">Recently added</option><option value="genre">Genre</option>
+            <option value="publisher">Publisher</option><option value="status">Reading status</option>
+            <option value="series">Series, in reading order</option><option value="shelves">My shelves</option>
+          </select></label>
+          <button class="btn ghost" id="bk-pick" aria-pressed="false">Select</button>
+          <button class="btn" id="bk-add">Add book</button>
+        </div>
+      </header>
+      <div class="readlife" id="readlife"></div>
+      <div class="bookcase"><div class="library" id="library"></div></div>
+      <p class="hint" id="bk-hint">Take a book off the shelf to see its cover. Open the cover to see your notes.</p>
+    </section>
+
+    <section class="view" id="v-atlas" aria-labelledby="at-t" hidden>
+      <header class="vhead">
+        <div class="runhead"><span class="num">IV</span><i></i><p class="sub" id="at-sub"></p></div>
+        <h1 id="at-t">The <em>atlas</em></h1>
+        <div class="tools">
+          <button class="btn ghost" id="at-world" hidden>World view</button>
+          <button class="btn ghost" id="at-time" aria-pressed="false">Timeline</button>
+          <button class="btn ghost" id="at-next">Next places</button>
+          <button class="btn" id="at-add">Add country</button>
+        </div>
+      </header>
+      <div class="atlas">
+        <div class="mapwrap" id="mapwrap"><svg id="map" role="img" aria-label="Scratch map"></svg>
+          <div class="maptip" id="maptip" hidden></div>
+          <div class="zoomer"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+        </div>
+        <aside class="ledger" id="ledger"></aside>
+      </div>
+    </section>
+
+    <section class="view" id="v-wardrobe" aria-labelledby="wa-t" hidden>
+      <header class="vhead">
+        <div class="runhead"><span class="num">V</span><i></i><p class="sub" id="wa-sub"></p></div>
+        <h1 id="wa-t">The <em>wardrobe</em></h1>
+        <div class="tools">
+          <input class="search" id="wa-q" type="search" placeholder="Find a team or player" aria-label="Find a kit">
+          <button class="btn" id="wa-add">Add kit</button>
+        </div>
+      </header>
+      <div class="armoire" id="armoire">
+        <div class="door l" aria-hidden="true"></div><div class="door r" aria-hidden="true"></div>
+        <div class="closet">
+          <div class="rack-scene"><div class="rail" id="rail" aria-hidden="true"></div>
+            <div class="kitrack" id="kitrack" role="region" aria-label="Clothes rack" tabindex="0"></div></div>
+          <div class="racknav"><button id="wa-prev" aria-label="Previous kit">‹</button><p id="wa-pos"></p><button id="wa-next" aria-label="Next kit">›</button></div>
+          <div class="kitinfo" id="kitinfo"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="v-milestones" aria-labelledby="mi-t" hidden>
+      <header class="vhead"><div class="runhead"><span class="num">Profile</span><i></i><p class="sub" id="mi-sub"></p></div>
+        <h1 id="mi-t">Mile<em>stones</em></h1></header>
+      <div class="ms" id="ms"></div>
+    </section>
+    <section class="view" id="v-ledgers" aria-labelledby="le-t" hidden>
+      <header class="vhead"><div class="runhead"><span class="num">Profile</span><i></i><p class="sub" id="le-sub"></p></div>
+        <h1 id="le-t">The <em>ledgers</em></h1>
+        <div class="tools"><button class="btn" id="le-year">Year in review</button></div></header>
+      <div class="desk" id="desk"></div>
+    </section>
+  </main>
+</div>
+<dialog id="dlg" class="dlg"><div id="dlgbody"></div></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/art.js"></script>
+<script src="js/add.js"></script>
+<script src="js/home.js"></script>
+<script src="js/whiskey.js"></script>
+<script src="js/vinyl.js"></script>
+<script src="js/books.js"></script>
+<script src="js/atlas.js"></script>
+<script src="js/wardrobe.js"></script>
+<script src="js/milestones.js"></script>
+<script src="js/ledgers.js"></script>
+<script src="js/scanner.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
